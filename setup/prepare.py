@@ -34,8 +34,8 @@ def install(name, python_version, *packages):
 
 
 def prepare_evalplus():
-    install("evalplus", "3.12",
-            f"evalplus @ git+https://github.com/evalplus/evalplus@{EVALPLUS_COMMIT}")
+    clone_and_patch("evalplus", "https://github.com/evalplus/evalplus.git", EVALPLUS_COMMIT)
+    install("evalplus", "3.12", BENCH_DIR / "evalplus")
 
 
 def prepare_livecodebench():

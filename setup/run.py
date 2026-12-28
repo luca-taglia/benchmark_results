@@ -45,6 +45,8 @@ def parse_args():
     evalplus.add_argument("--temperature", type=float, default=0.0, help="temperatura")
     evalplus.add_argument("--n-samples", type=int, default=1, help="tentativi per problema")
     evalplus.add_argument("--num-ctx", type=int, default=8192, help="contesto di Ollama")
+    evalplus.add_argument("--max-tokens", type=int, default=-1,
+                          help="token massimi per risposta; -1: nessun limite")
 
     livecodebench = add_benchmark("livecodebench", "LiveCodeBench")
     livecodebench.add_argument("--release-version", default="v5_v6",
@@ -71,7 +73,16 @@ def evalplus_command(args):
                "--temperature", args.temperature, "--n-samples", args.n_samples]
     if args.temperature == 0 and args.n_samples == 1:
         command.append("--greedy")
-    return command, {}, f"evalplus_results/{args.dataset}"
+    env = {}
+    if args.max_tokens != -1:
+        # Senza la patch EvalPlus ignorerebbe il limite senza avvisare.
+        installed = (BENCH_DIR / "evalplus").glob(
+            ".venv/lib/python*/site-packages/evalplus/provider/ollama.py")
+        if not any("EVALPLUS_MAX_TOKENS" in path.read_text() for path in installed):
+            sys.exit("Per usare --max-tokens, metti al sicuro .bench/evalplus/evalplus_results, "
+                     "elimina .bench/evalplus e riesegui: python3 setup/prepare.py evalplus")
+        env["EVALPLUS_MAX_TOKENS"] = str(args.max_tokens)
+    return command, env, f"evalplus_results/{args.dataset}"
 
 
 def livecodebench_command(args):

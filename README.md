@@ -11,6 +11,7 @@ Raccolta dei risultati di valutazione di modelli di generazione di codice. Ogni 
 | `humaneval+_qwen3_30B_A3B_no_think/` | HumanEval+ | `qwen3-30b-a3b-nothink` | Ollama | 0.0 | 2026-12-26 | 91,5% (150/164) | 87,2% (143/164) |
 | `humaneval+_qwen2.5_coder_1.5B_instruct_q8_0/` | HumanEval+ | `qwen2.5-coder-1.5b-instruct:q8_0` | Ollama | 0.0 | 2026-12-27 | 66,5% (109/164) | 58,5% (96/164) |
 | `humaneval+_qwen2.5_coder_7B_instruct_q5_K_M/` | HumanEval+ | `qwen2.5-coder:7b-instruct-q5_K_M` | Ollama | 0.0 | 2026-12-27 | 86,0% (141/164) | 82,3% (135/164) |
+| `humaneval+_deepseek_r1_8B_0528_qwen3_q4_K_M_no_think/` | HumanEval+ | `deepseek-r1-8b-nothink:q4_K_M` | Ollama | 0.0 | 2026-12-28 | 79,9% (131/164) | 72,0% (118/164) |
 
 ### Code2Bench
 
@@ -20,6 +21,7 @@ Code2Bench-2509, solo problemi Python senza dipendenze: 177 dei 217 originali ([
 |---|---|---|---|---|---|
 | `code2bench_qwen2.5_coder_1.5B_instruct_q8_0/` | `qwen2.5-coder-1.5b-instruct:q8_0` | Ollama | 0.0 | 2026-12-27 | 26,0% (46/177) |
 | `code2bench_qwen2.5_coder_7B_instruct_q5_K_M/` | `qwen2.5-coder:7b-instruct-q5_K_M` | Ollama | 0.0 | 2026-12-27 | 31,6% (56/177) |
+| `code2bench_deepseek_r1_8B_0528_qwen3_q4_K_M_no_think/` | `deepseek-r1-8b-nothink:q4_K_M` | Ollama | 0.0 | 2026-12-28 | 32,8% (58/177) |
 
 ### LiveCodeBench
 
@@ -29,6 +31,7 @@ Versioni v5 e v6: 342 problemi pubblicati tra settembre 2024 e aprile 2025, 125 
 |---|---|---|---|---|---|---|---|---|---|
 | `livecodebench_qwen2.5_coder_1.5B_instruct_q8_0/` | `qwen2.5-coder-1.5b-instruct:q8_0` | Ollama | 0.0 | 2026-12-27 | 27,4% (23/84) | 2,9% (3/104) | 0,0% (0/154) | 13,8% (26/188) | 7,6% (26/342) |
 | `livecodebench_qwen2.5_coder_7B_instruct_q5_K_M/` | `qwen2.5-coder:7b-instruct-q5_K_M` | Ollama | 0.0 | 2026-12-27 | 54,8% (46/84) | 8,7% (9/104) | 2,6% (4/154) | 29,3% (55/188) | 17,3% (59/342) |
+| `livecodebench_deepseek_r1_8B_0528_qwen3_q4_K_M_no_think/` | `deepseek-r1-8b-nothink:q4_K_M` | Ollama | 0.0 | 2026-12-28 | 52,4% (44/84) | 8,7% (9/104) | 0,6% (1/154) | 28,2% (53/188) | 15,8% (54/342) |
 
 ## Struttura del repo
 

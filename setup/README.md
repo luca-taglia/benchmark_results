@@ -77,11 +77,36 @@ Alla fine di ogni run lo script mostra `ollama ps`: la colonna `CONTEXT` deve in
 | Temperatura | 0 |
 | Tentativi per problema | 1 |
 | Contesto | 8192 |
-| Token massimi per risposta | EvalPlus: nessun limite; Code2Bench: 4096; LiveCodeBench: 2000 |
+| Token massimi per risposta | EvalPlus: nessun limite (`--max-tokens` per impostarlo); Code2Bench: 4096; LiveCodeBench: 2000 |
 
 I modelli che "ragionano" prima di rispondere possono esaurire i token prima di scrivere il codice: usare la variante senza ragionamento, come `qwen3-30b-a3b-nothink`.
 
 LiveCodeBench usa di norma 10 tentativi a temperatura 0,2: i nostri punteggi non sono direttamente confrontabili con la classifica ufficiale.
+
+### DeepSeek-R1 8B senza ragionamento
+
+`deepseek-r1:8b` (DeepSeek-R1-0528-Qwen3-8B, Q4_K_M) ragiona sempre: con Ollama 0.40.26 nemmeno `"think": false` ha effetto. Le run del 2026-12-28 usano una variante creata con un Modelfile, che spegne il ragionamento, fissa il contesto a 8192 e mette tutto il modello sulla GPU:
+
+```bash
+ollama pull deepseek-r1:8b
+ollama create deepseek-r1-8b-nothink:q4_K_M -f setup/deepseek-r1-8b-nothink.Modelfile
+```
+
+`ollama show deepseek-r1-8b-nothink:q4_K_M` deve indicare `template source  go_template`: con `gguf_chat_template` il modello ragiona ancora. Se la memoria della GPU non basta, togliere `num_gpu` dal Modelfile.
+
+Per HumanEval+ va anche limitata la risposta a 4096 token:
+
+```bash
+python3 setup/run.py evalplus --model deepseek-r1-8b-nothink:q4_K_M --max-tokens 4096
+```
+
+Senza limite, una risposta molto lunga può superare il contesto. In quel caso Ollama ne scarta una parte (`context shift` nei log) e, nelle nostre prove, il modello ha poi dato risposte senza senso anche ai problemi successivi, finché non è stato ricaricato con `ollama stop`.
+
+Da sapere su queste run:
+
+- HumanEval+: i problemi 0-129 sono stati generati con un limite di 8192 token, che nessuna risposta ha raggiunto; i problemi 130-163 con 4096, dopo che il guasto descritto sopra aveva rovinato la prima esecuzione.
+- LiveCodeBench: 144 risposte su 342 non contengono codice, quasi sempre perché il modello ragiona nel testo e raggiunge i 2000 token.
+- La cache KV di Ollama era `q8_0` (`OLLAMA_KV_CACHE_TYPE`), non quella predefinita.
 
 ## Dove sono i risultati
 
@@ -100,6 +125,8 @@ In LiveCodeBench, i problemi a funzione singola sono quelli con `starter_code` n
 ## Modifiche ai repo ufficiali
 
 I repo vengono scaricati al commit indicato in `prepare.py` e modificati con le patch di questa cartella.
+
+**`evalplus.patch`**: aggiunge l'opzione facoltativa `--max-tokens`, che limita i token per risposta. Senza l'opzione non cambia nulla e non c'è niente da rifare. Solo per usarla, chi aveva preparato EvalPlus prima di questa patch deve ripetere la preparazione: mettere al sicuro `.bench/evalplus/evalplus_results/`, eliminare `.bench/evalplus` e rilanciare `python3 setup/prepare.py evalplus`.
 
 **`livecodebench.patch`**:
 - accetta qualsiasi modello quando si usa un server compatibile con OpenAI, come Ollama;
