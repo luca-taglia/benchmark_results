@@ -23,6 +23,13 @@ def clone_and_patch(name, url, commit):
     folder = BENCH_DIR / name
     run("git", "clone", "--quiet", url, folder)
     run("git", "-C", folder, "checkout", "--quiet", "--detach", commit)
+    apply_patch(name)
+
+
+def apply_patch(name):
+    """Riporta i sorgenti alla versione ufficiale e applica la nostra patch."""
+    folder = BENCH_DIR / name
+    run("git", "-C", folder, "checkout", "--quiet", "--", ".")
     run("git", "-C", folder, "apply", SETUP_DIR / f"{name}.patch")
 
 
@@ -74,6 +81,8 @@ def main():
     BENCH_DIR.mkdir(exist_ok=True)
     for name in names:
         if (BENCH_DIR / name).exists():
+            if (BENCH_DIR / name / ".git").exists():
+                apply_patch(name)
             print(f"{name}: già presente. Per rifarlo, elimina {BENCH_DIR / name}")
             continue
         print(f"{name}: preparazione...", flush=True)

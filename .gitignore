@@ -1,2 +1,3 @@
-# Repo ufficiali, ambienti Python e output creati da setup/prepare.py
+# Repo ufficiali, ambienti Python e output creati dagli script in setup/
 /.bench/
+/setup/__pycache__/

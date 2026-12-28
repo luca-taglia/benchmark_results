@@ -5,8 +5,8 @@ Script e versioni comuni per eseguire gli stessi test su modelli Ollama diversi,
 | Nome | Benchmark | Problemi | Formato |
 |---|---|---|---|
 | `evalplus` | [HumanEval+](https://github.com/evalplus/evalplus) | 164 | funzione singola |
-| `code2bench` | [Code2Bench-2509](https://github.com/Code2Bench/Code2Bench), Python senza dipendenze | 177 | funzione singola |
-| `livecodebench` | [LiveCodeBench](https://github.com/LiveCodeBench/LiveCodeBench), versioni v5 e v6 | 342 | 125 LeetCode (funzione), 217 AtCoder (programma completo) |
+| `code2bench` | [Code2Bench-2509](https://github.com/Code2Bench/Code2Bench), Python senza dipendenze | 59 (177 con `--full`) | funzione singola |
+| `livecodebench` | [LiveCodeBench](https://github.com/LiveCodeBench/LiveCodeBench), versioni v5 e v6 | 70 (342 con `--full`) | funzione singola; con `--full` anche programmi completi |
 
 ## Uso
 
@@ -30,15 +30,39 @@ Servono Python 3, `git`, [`uv`](https://docs.astral.sh/uv/) e Ollama avviato.
 
 `<modello>` è il nome mostrato da `ollama list`. Non serve registrarlo da nessuna parte.
 
-I valori predefiniti sono i [parametri comuni](#parametri-comuni). Le opzioni di ogni benchmark si vedono con `--help`, per esempio `python3 setup/run.py livecodebench --help`. Code2Bench accetta solo `--model`.
+I valori predefiniti sono i [parametri comuni](#parametri-comuni). Le opzioni di ogni benchmark si vedono con `--help`, per esempio `python3 setup/run.py livecodebench --help`. Code2Bench accetta solo `--model`, `--no-thinking` e `--full`.
 
-Per una prova veloce di LiveCodeBench su 15 problemi: `python3 setup/run.py livecodebench --model <modello> --debug`. La prova scrive negli stessi file della run completa, che poi la sovrascrive.
+### Problemi eseguiti di default
 
-Per eseguire solo alcune difficoltà di LiveCodeBench: `python3 setup/run.py livecodebench --model <modello> --difficulty easy medium`. I risultati finiscono in file separati (`..._easy-medium*.json`) e non toccano quelli della run completa, che riporta comunque la difficoltà di ogni problema in `*_eval_all.json`.
+I modelli che ragionano o rispondono a lungo impiegano ore sui benchmark completi. Per questo LiveCodeBench e Code2Bench eseguono di default una parte dei problemi, uguale per tutti. Con `--full` li eseguono tutti.
+
+- **LiveCodeBench**: i 70 problemi LeetCode pubblicati dal 1° gennaio 2025 (19 easy, 29 medium, 22 hard). Quelli recenti hanno meno probabilità di essere nei dati di addestramento, e chiedono una funzione singola come gli altri due benchmark. La data si cambia con `--start-date`; `--include-stdin` aggiunge i problemi AtCoder, che chiedono un programma completo che legge da stdin (182 in totale dal 2025).
+- **Code2Bench**: i 59 problemi in `code2bench_subset.txt`, un terzo del totale. Sono scelti senza guardare i punteggi: i 177 problemi sono ordinati per complessità della soluzione di riferimento (numero di condizioni, cicli, operatori `and`/`or` e gestioni di eccezioni; a parità, per numero del problema) e si prende il secondo di ogni terna.
+
+| pass@1 | Code2Bench, 59 | Code2Bench, 177 | LiveCodeBench, 70 | LiveCodeBench, 342 |
+|---|---|---|---|---|
+| Qwen2.5-Coder 1.5B | 25,4% | 26,0% | 1,4% | 7,6% |
+| Qwen2.5-Coder 7B | 30,5% | 31,6% | 17,1% | 17,3% |
+
+I punteggi completi vengono dalle run del 2026-12-27, i cui file sono nel commit `90f0462`. Il sottoinsieme di Code2Bench rispecchia il benchmark completo. Quello di LiveCodeBench è invece una prova diversa, non un campione: per i modelli piccoli può essere molto più difficile.
+
+Con meno problemi il punteggio è meno preciso: con 59 o 70 problemi, differenze di pochi punti tra due modelli non sono significative. **Confrontare solo punteggi calcolati sugli stessi problemi.** Da una run completa si ricava anche il punteggio di default, senza rieseguirla:
+
+```bash
+python3 setup/score.py <cartella dei risultati>
+```
+
+Le run di default e quelle complete finiscono in file separati (vedi [Dove sono i risultati](#dove-sono-i-risultati)).
+
+### Altre opzioni
+
+Per una prova veloce di LiveCodeBench su 15 problemi: `python3 setup/run.py livecodebench --model <modello> --debug`. La prova scrive negli stessi file della run fatta con le stesse opzioni: non usarla dopo una run da conservare.
+
+Per eseguire solo alcune difficoltà di LiveCodeBench: `python3 setup/run.py livecodebench --model <modello> --difficulty easy medium`. I risultati finiscono in file separati (`..._easy-medium*.json`). Non serve per avere i punteggi divisi per difficoltà: li mostra già `score.py`.
 
 Se LiveCodeBench si interrompe durante la valutazione, dopo aver salvato le risposte, rilanciare lo stesso comando con `--continue-existing`: valuta le risposte già salvate. Senza questa opzione vengono rigenerate e sovrascritte.
 
-Chi ha preparato LiveCodeBench prima di una modifica alla patch deve mettere al sicuro la cartella `output/`, eliminare `.bench/livecodebench` e rilanciare `python3 setup/prepare.py livecodebench`.
+Se una patch di questa cartella cambia, `run.py` lo segnala: basta rilanciare `python3 setup/prepare.py`, che aggiorna i sorgenti senza toccare i risultati.
 
 Se `prepare.py` si interrompe, eliminare la cartella `.bench/<nome>` e rilanciarlo.
 
@@ -53,6 +77,11 @@ OLLAMA_HOST=<host>:11434 python3 setup/run.py evalplus --model <modello>
 ```
 
 Il modello deve essere presente su quel server, e il contesto di Code2Bench e LiveCodeBench va configurato lì (vedi sotto). Il codice scritto dal modello viene comunque eseguito sul computer che lancia lo script.
+
+### Versione
+La versione di Ollama cambia le risposte, anche a temperatura 0: **usare tutti la stessa** e annotarla insieme ai risultati. `run.py` la mostra alla fine.
+
+Con Qwen2.5-Coder 1.5B, 12 prompt di LiveCodeBench su 12 danno risposte diverse tra la 0.24.0 e la 0.40.26. La causa principale è che la prima applica di default `repeat_penalty` 1.1, la seconda 1.0. Tutte le run di Qwen2.5-Coder del 2026-12-27 sono state fatte con la 0.24.0.
 
 ### Contesto
 Ollama sceglie il contesto predefinito in base alla memoria della GPU, quindi può cambiare da un computer all'altro. EvalPlus lo imposta da solo; per gli altri due va configurato nel server.
@@ -79,7 +108,13 @@ Alla fine di ogni run lo script mostra `ollama ps`: la colonna `CONTEXT` deve in
 | Contesto | 8192 |
 | Token massimi per risposta | EvalPlus: nessun limite; Code2Bench: 4096; LiveCodeBench: 2000 |
 
-I modelli che "ragionano" prima di rispondere possono esaurire i token prima di scrivere il codice: usare la variante senza ragionamento, come `qwen3-30b-a3b-nothink`.
+I modelli che "ragionano" prima di rispondere possono esaurire i token prima di scrivere il codice: aggiungere `--no-thinking`, disponibile per tutti i benchmark, oppure usare una variante senza ragionamento, come `qwen3-30b-a3b-nothink`.
+
+```bash
+python3 setup/run.py evalplus --model <modello> --no-thinking
+```
+
+Con `--no-thinking` EvalPlus salva i risultati in `evalplus_results_no_thinking/`, perché altrimenti riuserebbe le risposte già generate con il ragionamento. LiveCodeBench e Code2Bench usano invece la stessa cartella: mettere al sicuro i risultati precedenti dello stesso modello prima di rilanciarli.
 
 LiveCodeBench usa di norma 10 tentativi a temperatura 0,2: i nostri punteggi non sono direttamente confrontabili con la classifica ufficiale.
 
@@ -89,9 +124,9 @@ Tutto ciò che viene scaricato o generato sta in `.bench/`, che è esclusa da gi
 
 | Benchmark | Cartella in `.bench/` | Punteggio |
 |---|---|---|
-| `evalplus` | `evalplus/evalplus_results/humaneval/` | `pass_at_k` in `*.eval_results.json` |
-| `code2bench` | `code2bench/benchmark/Python/<modello>/` | `Success Rate` in `statistics.json`, ultimo elemento della lista |
-| `livecodebench` | `livecodebench/output/<modello>/` | `pass@1` in `*_eval.json` |
+| `evalplus` | `evalplus/evalplus_results/humaneval/` (`evalplus_results_no_thinking/` con `--no-thinking`) | `pass_at_k` in `*.eval_results.json` |
+| `code2bench` | `code2bench/benchmark/Python/<modello>/subset/`; con `--full`, `<modello>/` | `Success Rate` in `statistics.json`, ultimo elemento della lista |
+| `livecodebench` | `livecodebench/output/<modello>/`, file `*_from-2025-01-01_functional*`; con `--full`, senza questi suffissi | `pass@1` in `*_eval.json` |
 
 Per pubblicare una run, copiare i file in `<benchmark>_<modello>_<variante>/` come descritto nel [README principale](../README.md#aggiungere-una-nuova-esecuzione).
 
@@ -104,14 +139,17 @@ I repo vengono scaricati al commit indicato in `prepare.py` e modificati con le 
 **`livecodebench.patch`**:
 - accetta qualsiasi modello quando si usa un server compatibile con OpenAI, come Ollama;
 - limita a 4 GB la memoria di ogni soluzione, che se li supera conta come fallita: senza limite, una sola soluzione può esaurire la RAM e interrompere la valutazione;
-- aggiunge l'opzione `--difficulty`.
+- aggiunge l'opzione `--difficulty`;
+- aggiunge l'opzione `--functional_only`, che esclude i problemi stdin;
+- salva in file separati le run filtrate.
 
 **`code2bench.patch`**:
 - esegue i problemi Python (lo script originale parte sempre in TypeScript) usando il server indicato;
 - corregge un import mancante che impediva l'avvio;
 - interrompe la run se Ollama non risponde, invece di contare gli errori come risposte sbagliate;
 - conta come fallito un problema senza casi di test, invece che come superato;
-- salva codice e statistiche di ogni modello in una cartella separata.
+- salva codice e statistiche di ogni modello in una cartella separata;
+- può eseguire solo i problemi elencati in un file.
 
 ### Casi di test di Code2Bench
 

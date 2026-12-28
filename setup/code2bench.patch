@@ -10,7 +10,7 @@ index 1389082..1448510 100644
  from code2bench.data_model import FuncType
  
 diff --git a/code2bench/test_runner/benchmark_runner.py b/code2bench/test_runner/benchmark_runner.py
-index bf6860e..e66e237 100644
+index bf6860e..4adfb73 100644
 --- a/code2bench/test_runner/benchmark_runner.py
 +++ b/code2bench/test_runner/benchmark_runner.py
 @@ -5,9 +5,11 @@ import time
@@ -26,7 +26,24 @@ index bf6860e..e66e237 100644
  from code2bench.prompt.benchmark_runner import DEFAULT_PROMPT, GO_PROMPT, TS_PROMPT, JS_PROMPT, JAVA_PROMPT, WEAKLY_PROMPT
  from code2bench.test_runner.dry_run import (
      run_go_runner, run_pytest, run_python_runner, run_js_runner, run_java_runner
-@@ -39,6 +41,9 @@ class BaseBenchmarkRunner(ABC):
+@@ -21,6 +23,16 @@ from code2bench import logger
+ from code2bench.utils.python import get_func_name, parse_python_test_failures
+ 
+ 
++# Optional file with the ids of the items to run, one per line.
++SUBSET_FILE = os.getenv("SUBSET_FILE")
++
++
++def get_results_dir(benchmark_path: str, llm) -> str:
++    """Keep subset runs apart, so they never overwrite a full run."""
++    model_dir = os.path.join(benchmark_path, str(llm))
++    return os.path.join(model_dir, "subset") if SUBSET_FILE else model_dir
++
++
+ class BaseBenchmarkRunner(ABC):
+     def __init__(self, llm, benchmark_path: str):
+         self.llm = llm
+@@ -39,6 +51,9 @@ class BaseBenchmarkRunner(ABC):
                  return True, None, None
              return test_result
              
@@ -36,20 +53,20 @@ index bf6860e..e66e237 100644
          except Exception as e:
              import traceback
              logger.error(f"Exception in run_item {item_path}: {traceback.format_exc()}")
-@@ -78,6 +83,12 @@ class CodeGenerationRunner(BaseBenchmarkRunner):
+@@ -78,6 +93,12 @@ class CodeGenerationRunner(BaseBenchmarkRunner):
          llm_output = clean_response_content(llm_output)
          with open(tested_path, "w") as f:
              f.write(llm_output)
 +
 +        # tested.py is overwritten by the next model, so keep a copy per model.
-+        solutions_dir = os.path.join(self.benchmark_path, str(self.llm), "solutions")
++        solutions_dir = os.path.join(get_results_dir(self.benchmark_path, self.llm), "solutions")
 +        os.makedirs(solutions_dir, exist_ok=True)
 +        with open(os.path.join(solutions_dir, f"{os.path.basename(item_path)}.py"), "w") as f:
 +            f.write(llm_output)
          
          runner_path = os.path.join(item_path, "runner.py")
  
-@@ -85,7 +96,8 @@ class CodeGenerationRunner(BaseBenchmarkRunner):
+@@ -85,7 +106,8 @@ class CodeGenerationRunner(BaseBenchmarkRunner):
          if passed is True:
              print("所有测试通过了！")
          elif passed is None:
@@ -59,19 +76,35 @@ index bf6860e..e66e237 100644
          else:
              print(f"测试失败。错误类型: {error_type}, 错误信息: {error_msg}")
          return passed, error_type, error_msg
-@@ -335,10 +347,10 @@ def run_item(llm, item_path: str) -> Tuple[bool, Optional[str], Optional[str]]:
+@@ -335,10 +357,10 @@ def run_item(llm, item_path: str) -> Tuple[bool, Optional[str], Optional[str]]:
  def run_benchmark(llm, benchmark_path: str, limited: float = 0, use_ckpt: bool = True):
      """Run the benchmark for the given LLM and benchmark path."""
      
 -    statistics_path = os.path.join(benchmark_path, "statistics.json")
      # 确保LLM目录存在
-     llm_dir = os.path.join(benchmark_path, str(llm))
+-    llm_dir = os.path.join(benchmark_path, str(llm))
++    llm_dir = get_results_dir(benchmark_path, llm)
      os.makedirs(llm_dir, exist_ok=True)
 +    statistics_path = os.path.join(llm_dir, "statistics.json")
      running_status_path = os.path.join(llm_dir, "running_status.json")
      
      runner_cls = get_runner_class()
-@@ -610,12 +622,13 @@ if __name__ == "__main__":
+@@ -355,6 +377,14 @@ def run_benchmark(llm, benchmark_path: str, limited: float = 0, use_ckpt: bool =
+             if item.isdigit() and os.path.isdir(os.path.join(benchmark_path, item)):
+                 items.append(item)
+ 
++    if SUBSET_FILE:
++        with open(SUBSET_FILE) as f:
++            subset = set(f.read().split())
++        missing = subset - set(items)
++        if missing:
++            raise ValueError(f"Items not found in {benchmark_path}: {sorted(missing)}")
++        items = [item for item in items if item in subset]
++
+     # 按照数字值排序，而不是字符串排序
+     if config.BENCHMARK_NAME == "Java":
+         items = sorted(items, key=lambda x: int(x[1:]))
+@@ -610,12 +640,13 @@ if __name__ == "__main__":
      # config.BENCHMARK_NAME = "Python"
      # config.BENCHMARK_NAME = "Go"
      # config.BENCHMARK_NAME = "JS"

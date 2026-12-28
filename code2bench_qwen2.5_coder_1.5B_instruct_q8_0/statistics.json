@@ -1,1 +1,1 @@
-{"Statistics": [{"qwen2.5-coder-1.5b-instruct:q8_0": [{"Total": 1, "Success": 0, "Error": 1, "Success Rate": 0.0, "Time": "2026-12-27 20:31:07", "Completed": 1}, {"Total": 177, "Success": 46, "Error": 131, "Success Rate": 0.2598870056497175, "Time": "2026-12-27 20:36:03", "Completed": 177}]}]}
+{"Statistics": [{"qwen2.5-coder-1.5b-instruct:q8_0": [{"Total": 59, "Success": 15, "Error": 44, "Success Rate": 0.2542372881355932, "Time": "2026-12-27 20:36:03", "Completed": 59}]}]}

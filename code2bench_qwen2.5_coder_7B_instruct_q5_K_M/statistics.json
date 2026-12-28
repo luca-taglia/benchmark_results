@@ -1,1 +1,1 @@
-{"Statistics": [{"qwen2.5-coder:7b-instruct-q5_K_M": [{"Total": 1, "Success": 1, "Error": 0, "Success Rate": 1.0, "Time": "2026-12-27 20:37:04", "Completed": 1}, {"Total": 177, "Success": 56, "Error": 121, "Success Rate": 0.3163841807909605, "Time": "2026-12-27 20:55:18", "Completed": 177}]}]}
+{"Statistics": [{"qwen2.5-coder:7b-instruct-q5_K_M": [{"Total": 59, "Success": 18, "Error": 41, "Success Rate": 0.3050847457627119, "Time": "2026-12-27 20:55:18", "Completed": 59}]}]}

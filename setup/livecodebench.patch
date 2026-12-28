@@ -134,10 +134,10 @@ index 07902b3..7ab1529 100644
      if args.debug:
          print(f"Running with {len(benchmark)} instances in debug mode")
 diff --git a/lcb_runner/runner/parser.py b/lcb_runner/runner/parser.py
-index a047fc0..eb30d6f 100644
+index a047fc0..9957f5d 100644
 --- a/lcb_runner/runner/parser.py
 +++ b/lcb_runner/runner/parser.py
-@@ -131,6 +131,13 @@ def get_args():
+@@ -131,6 +131,18 @@ def get_args():
          default=None,
          help="End date for the contest to filter the evaluation file (format - YYYY-MM-DD)",
      )
@@ -148,53 +148,67 @@ index a047fc0..eb30d6f 100644
 +        default=None,
 +        help="Only run code generation problems of these difficulties (default: all)",
 +    )
++    parser.add_argument(
++        "--functional_only",
++        action="store_true",
++        help="Skip the code generation problems that read from stdin",
++    )
  
      args = parser.parse_args()
  
 diff --git a/lcb_runner/runner/scenario_router.py b/lcb_runner/runner/scenario_router.py
-index ffcfe0e..4b7feb1 100644
+index ffcfe0e..f4e451d 100644
 --- a/lcb_runner/runner/scenario_router.py
 +++ b/lcb_runner/runner/scenario_router.py
-@@ -57,6 +57,8 @@ def build_prompt_benchmark(
+@@ -57,6 +57,10 @@ def build_prompt_benchmark(
                  start_date=args.start_date,
                  end_date=args.end_date
              )
++        if args.functional_only:
++            benchmark = [x for x in benchmark if x.starter_code]
 +        if args.difficulty:
 +            benchmark = [x for x in benchmark if x.difficulty.value in args.difficulty]
          benchmark = sorted(benchmark, key=lambda x: x.question_id)
          format_prompt = format_prompt_generation
      elif scenario == Scenario.testoutputprediction:
 diff --git a/lcb_runner/utils/path_utils.py b/lcb_runner/utils/path_utils.py
-index 9f28a1a..e616f6a 100644
+index 9f28a1a..cd60ab0 100644
 --- a/lcb_runner/utils/path_utils.py
 +++ b/lcb_runner/utils/path_utils.py
-@@ -12,6 +12,13 @@ def ensure_dir(path: str, is_file=True):
+@@ -12,6 +12,20 @@ def ensure_dir(path: str, is_file=True):
      return
  
  
-+def get_difficulty_suffix(args) -> str:
++def get_filter_suffix(args) -> str:
 +    """Keep filtered runs in their own files, so they never overwrite a full run."""
-+    if not args.difficulty:
-+        return ""
-+    return "_" + "-".join(sorted(set(args.difficulty)))
++    suffix = ""
++    if args.start_date:
++        suffix += f"_from-{args.start_date}"
++    if args.end_date:
++        suffix += f"_to-{args.end_date}"
++    if args.functional_only:
++        suffix += "_functional"
++    if args.difficulty:
++        suffix += "_" + "-".join(sorted(set(args.difficulty)))
++    return suffix
 +
 +
  def get_cache_path(model_repr:str, args) -> str:
      scenario: Scenario = args.scenario
      n = args.n
-@@ -26,7 +33,7 @@ def get_output_path(model_repr:str, args) -> str:
+@@ -26,7 +40,7 @@ def get_output_path(model_repr:str, args) -> str:
      n = args.n
      temperature = args.temperature
      cot_suffix = "_cot" if args.cot_code_execution else ""
 -    path = f"output/{model_repr}/{scenario}_{n}_{temperature}{cot_suffix}.json"
-+    path = f"output/{model_repr}/{scenario}_{n}_{temperature}{cot_suffix}{get_difficulty_suffix(args)}.json"
++    path = f"output/{model_repr}/{scenario}_{n}_{temperature}{cot_suffix}{get_filter_suffix(args)}.json"
      ensure_dir(path)
      return path
  
-@@ -36,5 +43,5 @@ def get_eval_all_output_path(model_repr:str, args) -> str:
+@@ -36,5 +50,5 @@ def get_eval_all_output_path(model_repr:str, args) -> str:
      n = args.n
      temperature = args.temperature
      cot_suffix = "_cot" if args.cot_code_execution else ""
 -    path = f"output/{model_repr}/{scenario}_{n}_{temperature}{cot_suffix}_eval_all.json"
-+    path = f"output/{model_repr}/{scenario}_{n}_{temperature}{cot_suffix}{get_difficulty_suffix(args)}_eval_all.json"
++    path = f"output/{model_repr}/{scenario}_{n}_{temperature}{cot_suffix}{get_filter_suffix(args)}_eval_all.json"
      return path

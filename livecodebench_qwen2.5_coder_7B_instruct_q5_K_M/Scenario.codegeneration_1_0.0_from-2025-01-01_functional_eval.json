@@ -1,0 +1,1074 @@
+[
+    {
+        "pass@1": 0.17142857142857143,
+        "detail": {
+            "pass@1": {
+                "0": 0.0,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.0,
+                "6": 0.0,
+                "7": 0.0,
+                "8": 0.0,
+                "9": 0.0,
+                "10": 0.0,
+                "11": 1.0,
+                "12": 1.0,
+                "13": 0.0,
+                "14": 1.0,
+                "15": 1.0,
+                "16": 0.0,
+                "17": 0.0,
+                "18": 0.0,
+                "19": 0.0,
+                "20": 0.0,
+                "21": 0.0,
+                "22": 0.0,
+                "23": 1.0,
+                "24": 0.0,
+                "25": 1.0,
+                "26": 0.0,
+                "27": 1.0,
+                "28": 0.0,
+                "29": 0.0,
+                "30": 0.0,
+                "31": 0.0,
+                "32": 1.0,
+                "33": 0.0,
+                "34": 0.0,
+                "35": 0.0,
+                "36": 0.0,
+                "37": 0.0,
+                "38": 0.0,
+                "39": 0.0,
+                "40": 0.0,
+                "41": 0.0,
+                "42": 0.0,
+                "43": 0.0,
+                "44": 1.0,
+                "45": 0.0,
+                "46": 0.0,
+                "47": 0.0,
+                "48": 0.0,
+                "49": 0.0,
+                "50": 1.0,
+                "51": 0.0,
+                "52": 0.0,
+                "53": 0.0,
+                "54": 0.0,
+                "55": 0.0,
+                "56": 0.0,
+                "57": 0.0,
+                "58": 0.0,
+                "59": 0.0,
+                "60": 0.0,
+                "61": 0.0,
+                "62": 0.0,
+                "63": 0.0,
+                "64": 0.0,
+                "65": 0.0,
+                "66": 1.0,
+                "67": 0.0,
+                "68": 1.0,
+                "69": 0.0
+            }
+        }
+    },
+    {
+        "0": [
+            [
+                -4
+            ]
+        ],
+        "1": [
+            [
+                true,
+                true,
+                true,
+                true,
+                -3
+            ]
+        ],
+        "2": [
+            [
+                false
+            ]
+        ],
+        "3": [
+            [
+                -4
+            ]
+        ],
+        "4": [
+            [
+                false
+            ]
+        ],
+        "5": [
+            [
+                false
+            ]
+        ],
+        "6": [
+            [
+                false
+            ]
+        ],
+        "7": [
+            [
+                false
+            ]
+        ],
+        "8": [
+            [
+                false
+            ]
+        ],
+        "9": [
+            [
+                true,
+                true,
+                true,
+                false
+            ]
+        ],
+        "10": [
+            [
+                false
+            ]
+        ],
+        "11": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "12": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "13": [
+            [
+                true,
+                false
+            ]
+        ],
+        "14": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "15": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "16": [
+            [
+                false
+            ]
+        ],
+        "17": [
+            [
+                false
+            ]
+        ],
+        "18": [
+            [
+                true,
+                true,
+                true,
+                false
+            ]
+        ],
+        "19": [
+            [
+                false
+            ]
+        ],
+        "20": [
+            [
+                false
+            ]
+        ],
+        "21": [
+            [
+                false
+            ]
+        ],
+        "22": [
+            [
+                false
+            ]
+        ],
+        "23": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "24": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                -3
+            ]
+        ],
+        "25": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "26": [
+            [
+                -3
+            ]
+        ],
+        "27": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "28": [
+            [
+                false
+            ]
+        ],
+        "29": [
+            [
+                false
+            ]
+        ],
+        "30": [
+            [
+                false
+            ]
+        ],
+        "31": [
+            [
+                -3
+            ]
+        ],
+        "32": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "33": [
+            [
+                -4
+            ]
+        ],
+        "34": [
+            [
+                false
+            ]
+        ],
+        "35": [
+            [
+                true,
+                false
+            ]
+        ],
+        "36": [
+            [
+                true,
+                true,
+                false
+            ]
+        ],
+        "37": [
+            [
+                false
+            ]
+        ],
+        "38": [
+            [
+                true,
+                true,
+                -3
+            ]
+        ],
+        "39": [
+            [
+                false
+            ]
+        ],
+        "40": [
+            [
+                -3
+            ]
+        ],
+        "41": [
+            [
+                -4
+            ]
+        ],
+        "42": [
+            [
+                true,
+                true,
+                false
+            ]
+        ],
+        "43": [
+            [
+                false
+            ]
+        ],
+        "44": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "45": [
+            [
+                false
+            ]
+        ],
+        "46": [
+            [
+                true,
+                false
+            ]
+        ],
+        "47": [
+            [
+                false
+            ]
+        ],
+        "48": [
+            [
+                -4
+            ]
+        ],
+        "49": [
+            [
+                true,
+                -4
+            ]
+        ],
+        "50": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "51": [
+            [
+                false
+            ]
+        ],
+        "52": [
+            [
+                true,
+                false
+            ]
+        ],
+        "53": [
+            [
+                false
+            ]
+        ],
+        "54": [
+            [
+                false
+            ]
+        ],
+        "55": [
+            [
+                false
+            ]
+        ],
+        "56": [
+            [
+                false
+            ]
+        ],
+        "57": [
+            [
+                true,
+                false
+            ]
+        ],
+        "58": [
+            [
+                false
+            ]
+        ],
+        "59": [
+            [
+                false
+            ]
+        ],
+        "60": [
+            [
+                true,
+                false
+            ]
+        ],
+        "61": [
+            [
+                false
+            ]
+        ],
+        "62": [
+            [
+                false
+            ]
+        ],
+        "63": [
+            [
+                true,
+                false
+            ]
+        ],
+        "64": [
+            [
+                -4
+            ]
+        ],
+        "65": [
+            [
+                false
+            ]
+        ],
+        "66": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "67": [
+            [
+                false
+            ]
+        ],
+        "68": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "69": [
+            [
+                false
+            ]
+        ]
+    },
+    [
+        [
+            "{\"error\": \"TypeError(\\\"'<' not supported between instances of 'list' and 'int'\\\")\", \"error_code\": -4, \"error_message\": \"Runtime Error\", \"inputs\": \"[[[1, 3, 2], [4, 5, 2], [1, 5, 5], [6, 7, 1], [6, 9, 3], [8, 9, 1]]]\", \"expected\": \"[2, 3]\"}"
+        ],
+        [
+            "{\"error\": \"TimeoutException()\", \"error_code\": -3, \"error_message\": \"Time Limit Exceeded\", \"inputs\": \"['bysvbxkykclpvtkenndvepvujkcifwqipulvpkbxejkkzhjwxebkomfpfepmffkdsbpandpwkmdtfnrsexxxpbweskpnftaecczmiuaclqnqdifzfuylgejjpwropbemnzcrcmxoikebszgjiazv...(truncated) ...fobdauyaylfiqclydskqiyyotnnetfkrjfevxhgcjxcivtqbxfeizmlonitirujhdcuglsqayggysgjzlgscovympctkowhbkdkgcetangaoohxyldqivxzwcikghzvjvgwwhmpmcxupqjuwdqoy']\", \"expected\": \"8883971\"}"
+        ],
+        [
+            "{\"output\": \"29\", \"inputs\": \"[[6, 3, 1, 2, 4, 4], 7]\", \"expected\": \"17\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"error\": \"TypeError(\\\"'>' not supported between instances of 'NoneType' and 'float'\\\")\", \"error_code\": -4, \"error_message\": \"Runtime Error\", \"inputs\": \"[[[0, 1, -1], [1, -2, 3], [2, -3, 4]]]\", \"expected\": \"8\"}"
+        ],
+        [
+            "{\"output\": \"False\", \"inputs\": \"['leetcode', 'ee*e']\", \"expected\": \"True\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"[13, 2]\", \"inputs\": \"[[[0, 1, 2], [1, 2, 3], [1, 3, 5], [1, 4, 4], [2, 5, 6]], [2, 1, 2, 1, 3, 1]]\", \"expected\": \"[6, 2]\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"4\", \"inputs\": \"[[-3, 2, -2, -1, 3, -2, 3]]\", \"expected\": \"7\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"-1\", \"inputs\": \"['abaacbaecebce', 'ba*c*ce']\", \"expected\": \"8\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"9\", \"inputs\": \"['12936']\", \"expected\": \"11\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"0\", \"inputs\": \"[[2, 6, 6, 7, 7, 7, 10], [8]]\", \"expected\": \"1\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"bbddcceebbddccee\", \"inputs\": \"['cdcd']\", \"expected\": \"cccc\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"execution time\": 0.00782322883605957}"
+        ],
+        [
+            "{\"execution time\": 5.5789947509765625e-05}"
+        ],
+        [
+            "{\"output\": \"2\", \"inputs\": \"[[3, 9, 7, 2, 1, 7], 4]\", \"expected\": \"3\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"execution time\": 0.0005924701690673828}"
+        ],
+        [
+            "{\"execution time\": 4.506111145019531e-05}"
+        ],
+        [
+            "{\"output\": \"16\", \"inputs\": \"[[1, 2, 3], 2]\", \"expected\": \"24\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"4\", \"inputs\": \"[[[1, 3, 2], [5, 6, 4], [8, 10, 1]], 4]\", \"expected\": \"10\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"474\", \"inputs\": \"[[246, 134, 51, 261, 44, 120, 122, 124, 12, 243, 52, 37, 245, 89, 295, 202, 290, 193, 219, 164, 282, 207, 277, 209, 257, 289, 284, 241, 46, 230, 163, ...(truncated) ... 283, 237, 157, 246, 298, 121, 220, 140, 145, 110, 69, 280, 271, 161, 245, 169, 88, 246, 161, 168, 45, 201, 183, 2, 167, 182, 180, 74, 251, 150, 246]]\", \"expected\": \"74\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"0\", \"inputs\": \"[[5, -2, 1, 3, 7, 3, 6, 4, -1], 3, 2]\", \"expected\": \"8\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"-1\", \"inputs\": \"[5, [[1, 0, 1], [2, 0, 2], [3, 0, 1], [4, 3, 1], [2, 1, 1]], 2]\", \"expected\": \"1\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"[1, 2]\", \"inputs\": \"[2, [['MESSAGE', '10', 'id1 id0'], ['OFFLINE', '11', '0'], ['MESSAGE', '71', 'HERE']]]\", \"expected\": \"[2, 2]\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"-inf\", \"inputs\": \"[[1, 2, -1, 3, 3, 4], 2, 2]\", \"expected\": \"13\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"execution time\": 8.487701416015625e-05}"
+        ],
+        [
+            "{\"error\": \"TimeoutException()\", \"error_code\": -3, \"error_message\": \"Time Limit Exceeded\", \"inputs\": \"[[37749, 738200, 842016, 405637, -343601, -341109, 802968, 980606, 979071, -503511, -896050, -827413, 160364, -146848, -497032, 621393, -718792, -9912...(truncated) ...946, -894274, -211230, 155195, -455165, -634095, -927807, -890168, 85093, -169293, 268713, -838382, 912280, -969977, -788703, -187162, -93740], 18880]\", \"expected\": \"28959597955\"}"
+        ],
+        [
+            "{\"execution time\": 0.0005576610565185547}"
+        ],
+        [
+            "{\"error\": \"TimeoutException()\", \"error_code\": -3, \"error_message\": \"Time Limit Exceeded\", \"inputs\": \"[[[2, 2, 1, 2, 2], [2, 0, 2, 2, 0], [2, 0, 1, 1, 0], [1, 0, 2, 2, 2], [2, 0, 0, 2, 2]]]\", \"expected\": \"5\"}"
+        ],
+        [
+            "{\"execution time\": 0.0003304481506347656}"
+        ],
+        [
+            "{\"output\": \"11\", \"inputs\": \"[4, [[3, 5, 7], [6, 2, 9], [4, 8, 1], [7, 3, 5]]]\", \"expected\": \"9\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"1\", \"inputs\": \"[2, 2, 2]\", \"expected\": \"8\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"1\", \"inputs\": \"[5, 1, [1, 3], [2, 5]]\", \"expected\": \"2\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"error\": \"TimeoutException()\", \"error_code\": -3, \"error_message\": \"Time Limit Exceeded\", \"inputs\": \"[[[1, 2], [2, 4]]]\", \"expected\": \"3\"}"
+        ],
+        [
+            "{\"execution time\": 0.0001125335693359375}"
+        ],
+        [
+            "{\"error\": \"IndexError('list index out of range')\", \"error_code\": -4, \"error_message\": \"Runtime Error\", \"inputs\": \"[[[1, 7, 3], [9, 8, 2], [4, 5, 6]]]\", \"expected\": \"[[8, 2, 3], [9, 6, 7], [4, 5, 1]]\"}"
+        ],
+        [
+            "{\"output\": \"[0, 0, 0]\", \"inputs\": \"[[1, 3, 1, 4, 1, 3, 2], [0, 3, 5]]\", \"expected\": \"[2, -1, 3]\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"7\", \"inputs\": \"[[2, 2, 2, 3, 3, 4, 4, 5, 5, 10], 10]\", \"expected\": \"4\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"0\", \"inputs\": \"['mwm']\", \"expected\": \"-1\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"1\", \"inputs\": \"['NWSE', 1]\", \"expected\": \"3\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"error\": \"TimeoutException()\", \"error_code\": -3, \"error_message\": \"Time Limit Exceeded\", \"inputs\": \"[[724535, 924352, 833937, 593146, 457701, 895562, 100324, 535818, 877996, 509770, 197191, 292533, 886540, 701609, 180539, 243600, 584493, 591451, 1838...(truncated) ...1, 717069, 122275, 698392, 278625, 790197, 339521, 42006, 80526, 236831, 385254, 661135, 421850, 409111, 866802, 18472, 720337, 503687, 184048], 1053]\", \"expected\": \"[1036720313, 1040174011, 1038742603, 1032996411, 1027389620, 1039715493, 934331743, 1030888002, 1039447616, 1029743758, 993505649, 1012954893, 1039599...(truncated) ...3299151, 1032239397, 1034765441, 1003299151, 1028811213, 1032651992, 1032760266, 884034324, 1035636563, 974034505, 1005313125, 1023585146, 1040322543]\"}"
+        ],
+        [
+            "{\"output\": \"[1, 1, -1, 1, 1]\", \"inputs\": \"[[8, 4, 3, 2, 4], [4, 2]]\", \"expected\": \"[0, 0, -1, 1, 0]\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"error\": \"TimeoutException()\", \"error_code\": -3, \"error_message\": \"Time Limit Exceeded\", \"inputs\": \"[[2, 4], 3]\", \"expected\": \"4\"}"
+        ],
+        [
+            "{\"error\": \"ValueError('not enough values to unpack (expected 4, got 3)')\", \"error_code\": -4, \"error_message\": \"Runtime Error\", \"inputs\": \"[[[0, 0, 1], [2, 2, 1]]]\", \"expected\": \"1.0\"}"
+        ],
+        [
+            "{\"output\": \"1\", \"inputs\": \"[[[0, 1]], [0], 0]\", \"expected\": \"0\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"144\", \"inputs\": \"[[3, 1, 4], [4, 6, 6], 1]\", \"expected\": \"110\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"execution time\": 0.013419866561889648}"
+        ],
+        [
+            "{\"output\": \"abaaabaa\", \"inputs\": \"['TFTF', 'ab']\", \"expected\": \"ababa\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"True\", \"inputs\": \"['cdefdc', 3]\", \"expected\": \"False\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"3\", \"inputs\": \"[[11]]\", \"expected\": \"2\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"error\": \"IndexError('list assignment index out of range')\", \"error_code\": -4, \"error_message\": \"Runtime Error\", \"inputs\": \"[[4, 8]]\", \"expected\": \"12\"}"
+        ],
+        [
+            "{\"error\": \"IndexError('list index out of range')\", \"error_code\": -4, \"error_message\": \"Runtime Error\", \"inputs\": \"[[0, 2, 3], -5, 12]\", \"expected\": \"-1\"}"
+        ],
+        [
+            "{\"execution time\": 0.0001010894775390625}"
+        ],
+        [
+            "{\"output\": \"11\", \"inputs\": \"[[8, 7, 6, 5, 4, 3, 2, 1]]\", \"expected\": \"14\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"2\", \"inputs\": \"[2, [[1, 2], [2, 1], [0, 0], [2, 0], [2, 2]], 4]\", \"expected\": \"1\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"[]\", \"inputs\": \"[4, 6]\", \"expected\": \"[3, 4, 1, 2]\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"[3, 0, 0, 0, 0]\", \"inputs\": \"[['jump', 'run', 'run', 'jump', 'run'], 2]\", \"expected\": \"[3, 4, 4, 3, 4]\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"0\", \"inputs\": \"[[1, 2, 3, 4], [[1, 2], [2, 3], [3, 4], [4, 5]]]\", \"expected\": \"2\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"1\", \"inputs\": \"['abced', 2]\", \"expected\": \"3\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"4\", \"inputs\": \"[[1, 1, 0, 1, 1]]\", \"expected\": \"1\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"0\", \"inputs\": \"[4, [[2, 3], [1, 4]]]\", \"expected\": \"9\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"0\", \"inputs\": \"[[4, 2, 5], [3, 5, 4]]\", \"expected\": \"1\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"0\", \"inputs\": \"['abc', 'def']\", \"expected\": \"1\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"60\", \"inputs\": \"[[1, 2, 4, 5], [5, 4, 2, 1]]\", \"expected\": \"110\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"-1\", \"inputs\": \"[[2, 0, 2], [[0, 2, 1], [0, 2, 1], [1, 1, 3]]]\", \"expected\": \"2\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"output\": \"0\", \"inputs\": \"[[0, 2, 2]]\", \"expected\": \"2\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"error\": \"ZeroDivisionError('integer modulo by zero')\", \"error_code\": -4, \"error_message\": \"Runtime Error\", \"inputs\": \"[10, 20]\", \"expected\": \"2\"}"
+        ],
+        [
+            "{\"output\": \"2\", \"inputs\": \"['01']\", \"expected\": \"1\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"execution time\": 0.32690906524658203}"
+        ],
+        [
+            "{\"output\": \"14\", \"inputs\": \"['abc']\", \"expected\": \"148\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"execution time\": 2.9087066650390625e-05}"
+        ],
+        [
+            "{\"output\": \"[5, 3, 4, 1, 3, 2]\", \"inputs\": \"[[5, 3, 4, 1, 3, 2]]\", \"expected\": \"[5, 3, 3, 1, 1, 1]\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ]
+    ]
+]

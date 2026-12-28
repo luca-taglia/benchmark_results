@@ -14,21 +14,23 @@ Raccolta dei risultati di valutazione di modelli di generazione di codice. Ogni 
 
 ### Code2Bench
 
-Code2Bench-2509, solo problemi Python senza dipendenze: 177 dei 217 originali ([perché](setup/README.md#casi-di-test-di-code2bench)).
+Code2Bench-2509, Python senza dipendenze: i 59 problemi [eseguiti di default](setup/README.md#problemi-eseguiti-di-default).
 
 | Cartella | Modello | Backend | Temp. | Data | pass@1 |
 |---|---|---|---|---|---|
-| `code2bench_qwen2.5_coder_1.5B_instruct_q8_0/` | `qwen2.5-coder-1.5b-instruct:q8_0` | Ollama | 0.0 | 2026-12-27 | 26,0% (46/177) |
-| `code2bench_qwen2.5_coder_7B_instruct_q5_K_M/` | `qwen2.5-coder:7b-instruct-q5_K_M` | Ollama | 0.0 | 2026-12-27 | 31,6% (56/177) |
+| `code2bench_qwen2.5_coder_1.5B_instruct_q8_0/` | `qwen2.5-coder-1.5b-instruct:q8_0` | Ollama | 0.0 | 2026-12-27 | 25,4% (15/59) |
+| `code2bench_qwen2.5_coder_7B_instruct_q5_K_M/` | `qwen2.5-coder:7b-instruct-q5_K_M` | Ollama | 0.0 | 2026-12-27 | 30,5% (18/59) |
 
 ### LiveCodeBench
 
-Versioni v5 e v6: 342 problemi pubblicati tra settembre 2024 e aprile 2025, 125 da LeetCode e 217 da AtCoder. Nelle celle, il pass@1 per difficoltà.
+I 70 problemi [eseguiti di default](setup/README.md#problemi-eseguiti-di-default): LeetCode, a funzione singola, pubblicati tra gennaio e aprile 2025. Nelle celle, il pass@1 per difficoltà.
 
-| Cartella | Modello | Backend | Temp. | Data | Easy | Medium | Hard | Easy + medium | Totale |
-|---|---|---|---|---|---|---|---|---|---|
-| `livecodebench_qwen2.5_coder_1.5B_instruct_q8_0/` | `qwen2.5-coder-1.5b-instruct:q8_0` | Ollama | 0.0 | 2026-12-27 | 27,4% (23/84) | 2,9% (3/104) | 0,0% (0/154) | 13,8% (26/188) | 7,6% (26/342) |
-| `livecodebench_qwen2.5_coder_7B_instruct_q5_K_M/` | `qwen2.5-coder:7b-instruct-q5_K_M` | Ollama | 0.0 | 2026-12-27 | 54,8% (46/84) | 8,7% (9/104) | 2,6% (4/154) | 29,3% (55/188) | 17,3% (59/342) |
+| Cartella | Modello | Backend | Temp. | Data | Easy | Medium | Hard | Totale |
+|---|---|---|---|---|---|---|---|---|
+| `livecodebench_qwen2.5_coder_1.5B_instruct_q8_0/` | `qwen2.5-coder-1.5b-instruct:q8_0` | Ollama | 0.0 | 2026-12-27 | 5,3% (1/19) | 0,0% (0/29) | 0,0% (0/22) | 1,4% (1/70) |
+| `livecodebench_qwen2.5_coder_7B_instruct_q5_K_M/` | `qwen2.5-coder:7b-instruct-q5_K_M` | Ollama | 0.0 | 2026-12-27 | 57,9% (11/19) | 3,4% (1/29) | 0,0% (0/22) | 17,1% (12/70) |
+
+Le run di Qwen2.5-Coder su Code2Bench e LiveCodeBench erano complete: qui ci sono solo i problemi di default, estratti senza rieseguirle. I file completi sono nel commit `90f0462`.
 
 ## Struttura del repo
 
@@ -66,7 +68,7 @@ I tre file corrispondono alle tre fasi: generazione grezza, codice ripulito, val
 |---|---|
 | `solutions/<id>.py` | Il codice generato per ogni problema; manca se la risposta non conteneva una funzione |
 | `running_status.json` | L'esito di ogni problema, con tipo e messaggio di errore |
-| `statistics.json` | Il punteggio complessivo: vale l'ultimo elemento della lista (`Total` 177) |
+| `statistics.json` | Il punteggio complessivo: vale l'ultimo elemento della lista (`Total` 59, o 177 con `--full`) |
 
 Una soluzione che importa librerie esterne conta come fallita, perché i problemi richiedono funzioni senza dipendenze.
 
@@ -74,11 +76,11 @@ Una soluzione che importa librerie esterne conta come fallita, perché i problem
 
 | File | Contenuto |
 |---|---|
-| `Scenario.codegeneration_1_0.0.json` | Per ogni problema, la risposta del modello (`output_list`) e il codice estratto (`code_list`) |
-| `Scenario.codegeneration_1_0.0_eval.json` | Il punteggio complessivo: `pass@1` nel primo elemento della lista |
-| `Scenario.codegeneration_1_0.0_eval_all.json` | Le risposte con l'esito di ogni problema (`pass@1`), la difficoltà (`difficulty`) e gli eventuali errori (`metadata`) |
+| `<nome>.json` | Per ogni problema, la risposta del modello (`output_list`) e il codice estratto (`code_list`) |
+| `<nome>_eval.json` | Il punteggio complessivo: `pass@1` nel primo elemento della lista |
+| `<nome>_eval_all.json` | Le risposte con l'esito di ogni problema (`pass@1`), la difficoltà (`difficulty`) e gli eventuali errori (`metadata`) |
 
-Nel nome dei file, `1` è il numero di tentativi e `0.0` la temperatura.
+`<nome>` è `Scenario.codegeneration_1_0.0_from-2025-01-01_functional`: numero di tentativi, temperatura, data minima dei problemi e solo problemi a funzione singola. Con `--full` diventa `Scenario.codegeneration_1_0.0`.
 
 ## Metriche
 
@@ -96,4 +98,4 @@ Per usare tutti le stesse versioni e gli stessi parametri, eseguire i benchmark 
 2. Copiarci i file prodotti dal benchmark, senza rinominarli. Il repo è pubblico: nei `running_status.json` di Code2Bench, togliere i percorsi personali (es. `/home/<utente>/...`).
 3. Aggiungere una riga alla tabella [Esecuzioni](#esecuzioni), con i punteggi presi da `pass_at_k`. Per gli altri benchmark, che hanno un solo punteggio, vedi [dove trovarlo](setup/README.md#dove-sono-i-risultati).
 
-Confrontare direttamente solo i punteggi ottenuti sullo stesso benchmark.
+Confrontare direttamente solo i punteggi ottenuti sullo stesso benchmark, [sugli stessi problemi](setup/README.md#problemi-eseguiti-di-default) e con la [stessa versione di Ollama](setup/README.md#versione).
